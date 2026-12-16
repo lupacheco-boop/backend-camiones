@@ -16,7 +16,7 @@ class LoginRequest(BaseModel):
         ...,
         min_length=3,
         max_length=50,
-        description="Identificador del usuario: 'admin' para ADMIN o número de cédula (10 dígitos que empiece en 09) para CONDUCTOR.",
+        description="Identificador del usuario: 'admin' para ADMIN o número de cédula para CONDUCTOR.",
         examples=["admin", "0987654321"],
     )
     password: str = Field(
@@ -51,7 +51,6 @@ class UserProfileResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: UUID
-    identifier: str
     full_name: str
     role: Literal["ADMIN", "CONDUCTOR"]
     assigned_truck_id: Optional[UUID] = None

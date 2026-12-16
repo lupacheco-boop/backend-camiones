@@ -63,28 +63,31 @@ class FleetBackendServer:
         app_logger.info("Servidor FastAPI detenido limpiamente.")
 
     def _configure_middlewares(self) -> None:
-        # Middleware de auditoría y soporte para túneles Ngrok
-        self.app.add_middleware(NgrokAndAuditMiddleware)
-
-        # Middleware CORS permisivo para desarrollo con Vercel, móvil 4G/5G y túneles Ngrok
-        self.app.add_middleware(
-            CORSMiddleware,
-            allow_origins=settings.cors_origins_list,
-            allow_credentials=True,
-            allow_methods=["*"],
-            allow_headers=[
-                "*",
-                "Authorization",
-                "Content-Type",
-                "X-Client-Type",
-                "ngrok-skip-browser-warning",
-            ],
-            expose_headers=[
-                "X-Process-Time-Ms",
-                "ngrok-skip-browser-warning",
-            ],
+    # Orígenes autorizados para el frontend local y los dominios configurados.
+    allowed_origins = list(
+        set(
+            settings.cors_origins_list
+            + [
+                "http://localhost:5173",
+                "http://127.0.0.1:5173",
+            ]
         )
+    )
 
+    self.app.add_middleware(
+        NgrokAndAuditMiddleware
+    )
+
+    self.app.add_middleware(
+        CORSMiddleware,
+        allow_origins=allowed_origins,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+        expose_headers=[
+            "X-Process-Time-Ms",
+            "ngrok-skip-browser-warning",
+        ],
     def _configure_exception_handlers(self) -> None:
         register_exception_handlers(self.app)
 

@@ -27,7 +27,6 @@ class DriverBriefInfo(BaseModel):
     """Información resumida del conductor asignado a un camión."""
 
     id: UUID
-    identifier: str
     full_name: str
     is_active: bool
 
@@ -115,7 +114,6 @@ class UserAdminResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: UUID
-    identifier: str
     full_name: str
     role: Literal["ADMIN", "CONDUCTOR"]
     assigned_truck_id: Optional[UUID] = None

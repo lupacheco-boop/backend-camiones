@@ -316,7 +316,6 @@ class AdminService:
         return [
             UserAdminResponse(
                 id=u.id,
-                identifier=u.identifier,
                 full_name=u.full_name,
                 role=u.role,  # type: ignore[arg-type]
                 assigned_truck_id=u.assigned_truck_id,
@@ -375,11 +374,10 @@ class AdminService:
         await self.session.refresh(new_user)
 
         admin_logger.info(
-            f"Nuevo usuario creado: {new_user.identifier} ({new_user.role})"
+            f"Nuevo usuario creado: {new_user.role}"
         )
         return UserAdminResponse(
             id=new_user.id,
-            identifier=new_user.identifier,
             full_name=new_user.full_name,
             role=new_user.role,  # type: ignore[arg-type]
             assigned_truck_id=new_user.assigned_truck_id,
@@ -421,7 +419,6 @@ class AdminService:
         refreshed = (await self.session.execute(stmt)).scalar_one()
         return UserAdminResponse(
             id=refreshed.id,
-            identifier=refreshed.identifier,
             full_name=refreshed.full_name,
             role=refreshed.role,  # type: ignore[arg-type]
             assigned_truck_id=refreshed.assigned_truck_id,
@@ -672,7 +669,6 @@ class AdminService:
             drv = truck.assigned_drivers[0]
             active_driver = DriverBriefInfo(
                 id=drv.id,
-                identifier=drv.identifier,
                 full_name=drv.full_name,
                 is_active=drv.is_active,
             )

@@ -78,18 +78,29 @@ class FleetBackendServer:
         NgrokAndAuditMiddleware
     )
 
-    self.app.add_middleware(
-        CORSMiddleware,
-        allow_origins=allowed_origins,
-        allow_credentials=True,
-        allow_methods=["*"],
-        allow_headers=["*"],
-        expose_headers=[
-            "X-Process-Time-Ms",
-            "ngrok-skip-browser-warning",
-        ],
-    def _configure_exception_handlers(self) -> None:
-        register_exception_handlers(self.app)
+   
+    def _configure_middlewares(self) -> None:
+        # Middleware de auditoría y soporte para túneles Ngrok
+        self.app.add_middleware(NgrokAndAuditMiddleware)
+
+        # Configuración CORS para frontend web y aplicación móvil
+        self.app.add_middleware(
+            CORSMiddleware,
+            allow_origins=settings.cors_origins_list,
+            allow_credentials=True,
+            allow_methods=["*"],
+            allow_headers=[
+                "*",
+                "Authorization",
+                "Content-Type",
+                "X-Client-Type",
+                "ngrok-skip-browser-warning",
+            ],
+            expose_headers=[
+                "X-Process-Time-Ms",
+                "ngrok-skip-browser-warning",
+            ],
+        )
 
     def _configure_routes(self) -> None:
         @self.app.get(
